@@ -488,6 +488,7 @@ header h1 .l3{display:inline-block;font-size:.72em;letter-spacing:.12em;padding:
 /* Schadensanzeige (Auto von oben): blass, bei Treffer kurz voll sichtbar; Touch 1P = rechts neben den HUD-Balken */
 .dzh{position:absolute;z-index:1;pointer-events:none;width:36px;height:56px;opacity:.6;transition:opacity .35s;filter:drop-shadow(0 2px 3px rgba(0,0,0,.7))}.dzh.on{opacity:1}.dzh.sm{width:27px;height:42px}.dzh svg{display:block;width:100%;height:100%;overflow:visible}
 .hud>.dzh{left:100%;bottom:-2px;margin-left:14px}
+/* 2-4 Spieler: Tacho mit ULTI-Symbol ist bis ~6 px breiter als die HUD-Spalte, Treffer-Wackeln (dzk) rueckt 4 px nach links -> mehr Abstand */.hud.sm>.dzh{margin-left:26px}
 .dzh.hit{animation:dzk .3s ease-out}@keyframes dzk{20%{transform:translateX(-4px)}40%{transform:translateX(3px)}60%{transform:translateX(-2px)}80%{transform:translateX(1px)}}
 .dzh.heal{opacity:1;filter:drop-shadow(0 0 3px #7ee05a) drop-shadow(0 0 7px rgba(126,224,90,.85))}
 .dzw{transform-box:fill-box;transform-origin:center;animation:dzw .5s ease-in forwards}@keyframes dzw{to{transform:translate(var(--dx),4px) rotate(var(--dr));opacity:0}}
@@ -588,7 +589,7 @@ body.p2 #feed{max-width:44%}body.p2 #feed div{white-space:normal;text-align:cent
 <label>Schadenszahlen <input type="checkbox" id="tdn"></label>
 <button id="trs">↺ Alles auf Standard zurücksetzen</button>
 </details>
-<div id="pk" data-v="pick"></div><small id="pkh" data-v="pick">Jeder Spieler mit seinem Controller: ↑↓ Feld · ←→ ändern · A oder Start bereit · B zurück · LB/RB Fahrzeug · Y Garage · X Zufall · Tastatur: P1 WASD+Leertaste, P2 Pfeile+Enter</small><small id="hlp" data-v="main map cars">A OK · B Zurück</small><small id="ver" data-v="main" style="display:block;text-align:right;font-size:10px;opacity:.45;cursor:pointer">v2026-11-28g-r187</small><button id="bk" data-v="mode map cars set how pick stats">◀ Zurück<span id="bkg"></span></button></div></div>
+<div id="pk" data-v="pick"></div><small id="pkh" data-v="pick">Jeder Spieler mit seinem Controller: ↑↓ Feld · ←→ ändern · A oder Start bereit · B zurück · LB/RB Fahrzeug · Y Garage · X Zufall · Tastatur: P1 WASD+Leertaste, P2 Pfeile+Enter</small><small id="hlp" data-v="main map cars">A OK · B Zurück</small><small id="ver" data-v="main" style="display:block;text-align:right;font-size:10px;opacity:.45;cursor:pointer">v2026-11-28h-r187</small><button id="bk" data-v="mode map cars set how pick stats">◀ Zurück<span id="bkg"></span></button></div></div>
 <div class="ctl"><div><button data-k="l">◀</button><button data-k="r">▶</button></div><button data-k="h">📯</button><button data-k="s" style="display:none">💥</button><div><button data-k="b">▼</button><button data-k="g">▲</button></div></div>
 <p id="hint">Nitro am Handy: Gas halten und Finger nach oben wischen · Zum Spielen zu zweit: Handy quer halten oder an den Fernseher anschließen</p>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.min.js","https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.core.js":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.core.min.js"}}</script><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.min.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.core.min.js">
