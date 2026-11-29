@@ -585,7 +585,7 @@ body.p2 #feed{max-width:44%}body.p2 #feed div{white-space:normal;text-align:cent
 <label>Schadenszahlen <input type="checkbox" id="tdn"></label>
 <button id="trs">↺ Alles auf Standard zurücksetzen</button>
 </details>
-<div id="pk" data-v="pick"></div><small id="pkh" data-v="pick">Jeder Spieler mit seinem Controller: ↑↓ Feld · ←→ ändern · A oder Start bereit · B zurück · LB/RB Fahrzeug · Y Garage · X Zufall · Tastatur: P1 WASD+Leertaste, P2 Pfeile+Enter</small><small id="hlp" data-v="main map cars">A OK · B Zurück</small><small id="ver" data-v="main" style="display:block;text-align:right;font-size:10px;opacity:.45;cursor:pointer">v2026-11-29-rn8</small><button id="bk" data-v="mode map cars set how pick stats">◀ Zurück<span id="bkg"></span></button></div></div>
+<div id="pk" data-v="pick"></div><small id="pkh" data-v="pick">Jeder Spieler mit seinem Controller: ↑↓ Feld · ←→ ändern · A oder Start bereit · B zurück · LB/RB Fahrzeug · Y Garage · X Zufall · Tastatur: P1 WASD+Leertaste, P2 Pfeile+Enter</small><small id="hlp" data-v="main map cars">A OK · B Zurück</small><small id="ver" data-v="main" style="display:block;text-align:right;font-size:10px;opacity:.45;cursor:pointer">v2026-11-29b-rn8</small><button id="bk" data-v="mode map cars set how pick stats">◀ Zurück<span id="bkg"></span></button></div></div>
 <div class="ctl"><div><button data-k="l">◀</button><button data-k="r">▶</button></div><button data-k="h">📯</button><button data-k="s" style="display:none">💥</button><div><button data-k="b">▼</button><button data-k="g">▲</button></div></div>
 <p id="hint">Nitro am Handy: Gas halten und Finger nach oben wischen · Zum Spielen zu zweit: Handy quer halten oder an den Fernseher anschließen</p>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.min.js","https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.core.js":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.core.min.js"}}</script><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.min.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.core.min.js">
@@ -2555,7 +2555,7 @@ function step(){wxStep();
   debStep();
   if((GM===3||GM===4)&&state==='play'&&!cdT&&MT>0)MT--;
   const alive=aliveCars;alive.length=0;let hAlive=0;for(const c of cars)if(c.hp>0){alive.push(c);if(c.hi>=0)hAlive++}showStep(alive);sdMus(alive);
-  if((camT&3)===0)$('al').iT=RACE?'🏁 Runde '+Math.min(LAPS(),Math.max(1,Math.floor(cars[0].prog/TRACKS[RMAP].length)+1))+'/'+LAPS()+' · ⏱ '+fmtT(RCT)+(cars[0].dft>20?' · 💨 Windschatten':'')+' · Platz '+([...cars].sort((a,b)=>b.prog-a.prog).indexOf(cars[0])+1)+'/'+cars.length:modeTxt(alive)||'Übrig: '+alive.length+(NP===1?' · '+cars[0].p+' Pkt':'');
+  if((camT&3)===0){$('al').iT=RACE?'🏁 '+Math.min(LAPS(),Math.max(1,Math.floor(cars[0].prog/TRACKS[RMAP].length)+1))+'/'+LAPS()+' · Platz '+([...cars].sort((a,b)=>b.prog-a.prog).indexOf(cars[0])+1)+'/'+cars.length+' · ⏱ '+fmtT(RCT)+(cars[0].dft>20?' 💨':''):modeTxt(alive)||'Übrig: '+alive.length+(NP===1?' · '+cars[0].p+' Pkt':'');alShr()}
   if((camT&(NP>2?3:1))===0)for(let i=0;i<NP;i++){const e=$(i?'hp'+(i+1):'hp'),h=cars[i].hp/cars[i].hm*100;e.style.width=h+'%';{const nE=document.querySelectorAll('.nt')[i];nE.style.width=cars[i].nt+'%';nE.style.background=cars[i].nl?'#ff5050':'#39c6ff'}$('nv').style.opacity=cars[0].nb?1:0;e.style.background=h<=50?'var(--dng)':hex(PLC[i]);e.classList.toggle('lowhp',h>0&&h<=25)}if((camT&(NP>2?3:1))===0)updHud(),updPts(),dzUpd(),hudFit();
   if(state==='play'&&(RACE?(hAlive===0||(finN>0&&(cars.every(c=>c.hi<0||c.hp<=0||c.fin)||RCT-WT>1200))):(GM===3||GM===4)?(MT<=0):SUR.on?hAlive===0:(GM===1||GM===2)?(oneTeam(alive)||hAlive===0):(alive.length<=1||hAlive===0))&&++endT>80){
     state=REC.length>60?'replay':'over';clearAb();if(SDM)SDM.forEach(m=>m.visible=false);if(state==='replay'){rpBegin();{const F=RPC||lastK||cars[0];RPA=Math.atan2(cam.position.z-(F.y-W/2),cam.position.x-(F.x-W/2));RPT=performance.now()}rplOn(1);parts.forEach(p=>S.remove(p.m));parts=[];fxs.forEach(rmFx);fxs=[];pxs.forEach(p=>S.remove(p.m));pxs=[]}const w=alive.length===1?alive[0]:null;
@@ -2907,7 +2907,9 @@ var HFM=['','','',''],hfN=0;
 function alFit(){const a=$('al'),b=$('mb');if(state!=='play'||!b)return;const k=NP+'|'+innerWidth+'x'+innerHeight+'|'+mmc.style.display+'|'+b.offsetLeft;if(k===alFit.k)return;alFit.k=k;a.style.boxSizing='border-box';
  const wr=$('feed').parentNode.getBoundingClientRect(),z=UIZ||1,W0=wr.width/z,bl=b.offsetWidth?(b.getBoundingClientRect().left-wr.left)/z:W0-8;
  if(NP===1){const m=mmc.offsetWidth?mmc.getBoundingClientRect():null,mr=m?(m.right-wr.left)/z:0,ml=m&&mr<W0/2?mr:W0-bl;a.style.left='';a.style.maxWidth=Math.max(100,2*Math.min(W0/2-ml,bl-W0/2)-16)+'px'}
- else{a.style.left='';a.style.maxWidth=Math.max(100,2*(bl-W0/2-64))+'px'}}
+ else{a.style.left='';a.style.maxWidth=Math.max(100,2*(bl-W0/2-64))+'px'}a.alN=-1;alShr()}
+/* Banner-Text passt nicht in die (von alFit begrenzte) Breite → Schrift kleiner statt „…“; misst nur bei geänderter Textlänge */
+function alShr(){const a=$('al'),n=a.textContent.length;if(n===a.alN)return;a.alN=n;a.style.fontSize='';const s=a.scrollWidth,c=a.clientWidth;if(s>c+1)a.style.fontSize=Math.max(9,parseFloat(getComputedStyle(a).fontSize)*.95*(c-44)/(s-44))+'px'}
 function hudFit(){alFit();const L=document.querySelectorAll('.wrap .lbl');
  if(NP<2){if(hudFit.on){hudFit.on=0;L[1].style.left=L[3].style.left='calc(50% + 12px)';HFM.fill('')}return}
  if(state!=='play')return;const k=NP+mmc.style.display+$('al').textContent.length;if(hudFit.on&&k===hudFit.k&&++hfN%8)return;hudFit.on=1;hudFit.k=k;
