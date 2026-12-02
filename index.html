@@ -468,7 +468,8 @@ body.p2 #cdn .cdb i{width:26px;height:26px}
 .pf2 .sw2{display:flex;align-items:center;gap:4px;flex:1 1 0;min-width:0}
 .pf2 .sw2 small{font-size:10px;opacity:.75;white-space:nowrap}
 #ov .pc.gar .pf2 button.sw{margin:0;height:20px}
-.pf2 .sw2{padding:2px 3px;border:2px solid transparent;border-radius:8px}.pf2.on{border-color:transparent;box-shadow:none;background:none}.pf2.on .sw2.fo{border-color:#ffcf3d;box-shadow:0 0 12px rgba(255,207,61,.8);background:rgba(255,207,61,.12)}
+/* Markierung per outline (veraendert die Zeilenhoehe nicht → Vorschau springt nicht) */.pf2 .sw2{padding:0 2px;border-radius:7px}.pf2.on{border-color:transparent;box-shadow:none;background:none}.pf2.on .sw2.fo{outline:2px solid #ffcf3d;outline-offset:2px;box-shadow:0 0 12px rgba(255,207,61,.8);background:rgba(255,207,61,.12)}
+/* Namenszeile der Fahrzeugauswahl: Pfeile so gross wie in der Garage (gleiche Zeilenhoehe) */#ov .pc:not(.gar)>.pf button:not(.rd):not(.gb){width:20px;height:20px;font-size:10px}
 /* Farb-/Felgenraster in der Garage am unteren Kartenrand (deckt Reiter/Zeilen/Fertig, Vorschau bleibt frei) */
 .pc.gar{position:relative}#ov .pc.gar .pf.cgo{position:static}#ov .pc.gar .pf .cg{top:auto;bottom:2px;left:2px;right:2px;z-index:7}
 .pc.cgx .gtb,.pc.cgx .gbx>.pf:not(.cgo),.pc.cgx>.pf,.pc.cgx .pf.cgo>:not(.cg){visibility:hidden}.pc.cgx .pf.cgo{border-color:transparent;box-shadow:none;background:none}
@@ -621,7 +622,7 @@ body.p2 #feed{max-width:44%}body.p2 #feed div{white-space:normal;text-align:cent
 <label>Schadenszahlen <input type="checkbox" id="tdn"></label>
 <button id="trs">↺ Alles auf Standard zurücksetzen</button>
 </details>
-<div id="pk" data-v="pick"></div><small id="pkh" data-v="pick">Jeder Spieler mit seinem Controller: ↑↓ Feld · ←→ ändern · A oder Start bereit · B zurück · LB/RB Fahrzeug · Y Garage · X Zufall · Tastatur: P1 WASD+Leertaste, P2 Pfeile+Enter</small><small id="hlp" data-v="main map cars">A OK · B Zurück</small><small id="ver" data-v="main" style="display:block;text-align:right;font-size:10px;opacity:.45;cursor:pointer">v2026-12-02c-r187</small><button id="bk" data-v="mode map cars set how pick stats dev">◀ Zurück<span id="bkg"></span></button></div></div>
+<div id="pk" data-v="pick"></div><small id="pkh" data-v="pick">Jeder Spieler mit seinem Controller: ↑↓ Feld · ←→ ändern · A oder Start bereit · B zurück · LB/RB Fahrzeug · Y Garage · X Zufall · Tastatur: P1 WASD+Leertaste, P2 Pfeile+Enter</small><small id="hlp" data-v="main map cars">A OK · B Zurück</small><small id="ver" data-v="main" style="display:block;text-align:right;font-size:10px;opacity:.45;cursor:pointer">v2026-12-02d-r187</small><button id="bk" data-v="mode map cars set how pick stats dev">◀ Zurück<span id="bkg"></span></button></div></div>
 <div class="ctl"><div><button data-k="l">◀</button><button data-k="r">▶</button></div><button data-k="h">📯</button><button data-k="s" style="display:none">💥</button><div><button data-k="b">▼</button><button data-k="g">▲</button></div></div>
 <p id="hint">Nitro am Handy: Gas halten und Finger nach oben wischen · Zum Spielen zu zweit: Handy quer halten oder an den Fernseher anschließen</p>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.min.js","https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.core.js":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.core.min.js"}}</script><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.min.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.core.min.js">
