@@ -1,7 +1,7 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png?v=2026-11-15zzm"><link rel="apple-touch-icon" href="icon-192.png?v=2026-11-15zzm"><meta name="theme-color" content="#121418"><meta name="mobile-web-app-capable" content="yes"><title>Ultra Crash Derby</title></head><body>
 <!doctype html>
 <html lang="de"><head><meta charset="utf-8">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Russo+One&family=Saira+Semi+Condensed:wght@600;700&family=Saira+Stencil+One&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Russo+One&family=Saira+Semi+Condensed:wght@600;700&family=Saira:wght@800&display=swap">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 :root{--bg:#efe9df;--fg:#2a2118;--panel:#d9cfbe;--acc:#e0a100;--dng:#c23b22;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -632,25 +632,25 @@ body.arx #ttl .tlg{animation:none;opacity:0}
 #ov .tbn{background:linear-gradient(180deg,#4b535d,#2e343b);border:2px solid #0f1114;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 2px 0 #0b0c0e}
 .pc{background:linear-gradient(180deg,#3a4149,#262b31);border-radius:6px;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 4px 0 #0f1114}
 #ov .pf button:not(.tbn):not(.fx):not(.sel):not(.cs):not(.sw){background:linear-gradient(180deg,#58616c,#39404a);border-radius:5px}
-/* --- Schrift: --ft Schablone (gross), --fb schlank (klein); keine kuenstlich verdickten Buchstaben --- */
-:root{--ft:"Saira Stencil One","Russo One","Impact","Arial Black",sans-serif}
+/* --- Schrift: Saira 800 fuer Ueberschriften, Knoepfe und Zahlen, --fb schlank fuer kleine Texte; keine kuenstlich verdickten Buchstaben --- */
+:root{--ft:"Saira","Russo One","Impact","Arial Black",sans-serif;--ff:var(--ft)}
 html{font-synthesis-weight:none}
 #ov,#ov select,.dd,#ov .pf button,#ov .gtb button:not(.tbn){font-family:var(--fb);font-weight:700}
-#ov h2,#ov :is(#mn button,#rs,#rp,#bk,#nx,#gmr button,#gpo button,#svmr button,#trs,#gpk,#gr button,#mpr button,#svc :where(.svx)),#hw h3,#ov details .sh,#ov .pc .ph b,#gpb,#svc .svk strong,#cdn,#al,#feed div,#ttl .tp,#ttl .tpx,.lbl,#rpl b,#ivn b{font-family:var(--ft);font-weight:400}
+#ov h2,#ov :is(#mn button,#rs,#rp,#bk,#nx,#gmr button,#gpo button,#svmr button,#trs,#gpk,#gr button,#mpr button,#svc :where(.svx)),#hw h3,#ov details .sh,#ov .pc .ph b,#gpb,#svc .svk strong,#cdn,#al,#feed div,#ttl .tp,#ttl .tpx,.lbl,#rpl b,#ivn b{font-family:var(--ft);font-weight:800}
 #ov :is(#mn button,#rs,#rp,#bk,#nx){font-size:17px;letter-spacing:1.6px}#ov #mn .mrw button{font-size:14px;letter-spacing:.7px}
 #ov #gmr button,#ov[data-s=map] #mpr button{font-size:16px;letter-spacing:1.3px}
 #ov small{font-size:14px;letter-spacing:.2px}#ov details label{font-size:15.5px;letter-spacing:.3px}#ov details select{font-size:15px}#ov .ach span{font-size:13.5px}#ov .ach i{font-size:12px}
 .pc .ph small,.sr{font-size:12.5px}#ov .pc .pic .pd,#ov .pc .pic .pab{font-size:12px}#ov .pc .pic .sr{font-size:11.5px}#ov .pf button.rd{font-size:14px}
-#ov :is(#mn button,#rs,#rp,#bk,#nx,#gmr button,#gpo button,#svmr button,#mpr button,#svc :where(.svx)){line-height:1.1}#ov[data-s=map] #mpr{gap:10px 12px}#ov[data-s=map] #mpr button{font-size:15px;padding:8px 9px 6px}#ov .ach{line-height:1.12;gap:3px 10px;margin-top:4px}#ov #stw{line-height:1.3}
+#ov :is(#mn button,#rs,#rp,#bk,#nx,#gmr button,#gpo button,#svmr button,#mpr button,#svc :where(.svx)){line-height:1.1}#ov[data-s=map] #mpr{gap:10px 12px}#ov[data-s=map] #mpr button{font-size:15px;padding:8px 9px 11px;gap:6px}#mpr button>span{display:block;line-height:1}#ov .ach{line-height:1.12;gap:3px 10px;margin-top:4px}#ov #stw{line-height:1.3}
 @media (orientation:portrait){#ov #mn .mrw button{font-size:min(14px,calc(var(--zvw,1vw)*3));letter-spacing:0}}
 /* --- Ueberlebenskampf-Karten --- */
 #ov #svc .svk{border-radius:6px;background:linear-gradient(180deg,#3e454e,#23282e)}#ov #svc .svk.fx{background:linear-gradient(180deg,#56606b,#2f363e)}
 /* --- HUD: schmale Blechrahmen, gleicher Platzbedarf --- */
-body .wrap #al{background:linear-gradient(180deg,#4f5863 0,#363d45 48%,#282e34 100%);border-color:#0b0c0e;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 3px 0 #0b0c0e,0 6px 12px rgba(0,0,0,.45);color:#f3ead6;font-style:normal;font-weight:400;font-size:16px}
+body .wrap #al{background:linear-gradient(180deg,#4f5863 0,#363d45 48%,#282e34 100%);border-color:#0b0c0e;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 3px 0 #0b0c0e,0 6px 12px rgba(0,0,0,.45);color:#f3ead6;font-style:normal;font-weight:800;font-size:16px}
 body .wrap>button{background:linear-gradient(180deg,#4f5863 0,#363d45 48%,#282e34 100%)!important;border:2px solid #0b0c0e!important;border-radius:5px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 3px 0 #0b0c0e,0 6px 10px rgba(0,0,0,.4)}
 body .wrap #mm{border:3px solid #56606b;border-radius:6px;box-shadow:0 0 0 2px #0b0c0e,0 4px 0 2px #0b0c0e,0 8px 14px rgba(0,0,0,.45)}
 .hud .hb{border-color:#0b0c0e;box-shadow:0 0 0 1px #7b8591,0 2px 0 1px #0b0c0e}
-body .pts{background:linear-gradient(180deg,#4f5863 0,#363d45 48%,#282e34 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 3px 0 #0b0c0e;font-family:var(--ft);font-weight:400;font-style:normal}
+body .pts{background:linear-gradient(180deg,#4f5863 0,#363d45 48%,#282e34 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 3px 0 #0b0c0e;font-family:var(--ft);font-weight:800;font-style:normal}
 #feed div,.pm div{border-radius:4px;background:linear-gradient(180deg,rgba(62,70,79,.94),rgba(30,34,39,.94));box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 3px 0 rgba(11,12,14,.9)}
 #bsb{border:2px solid #0b0c0e;border-radius:3px;box-shadow:0 0 0 1px #7b8591}
 /* ===== Ende Derby-Blech ===== */
@@ -692,7 +692,7 @@ body .pts{background:linear-gradient(180deg,#4f5863 0,#363d45 48%,#282e34 100%);
 <label>Schadenszahlen <input type="checkbox" id="tdn"></label>
 <button id="trs">↺ Alles auf Standard zurücksetzen</button>
 </details>
-<div id="pk" data-v="pick"></div><small id="pkh" data-v="pick">Jeder Spieler mit seinem Controller: ↑↓ Feld · ←→ ändern · A oder Start bereit · B zurück · LB/RB Fahrzeug · Y Garage · X Zufall · Tastatur: P1 WASD+Leertaste, P2 Pfeile+Enter</small><small id="hlp" data-v="main map cars">A OK · B Zurück</small><small id="ver" data-v="main" style="display:block;text-align:right;font-size:10px;opacity:.45;cursor:pointer">v2026-12-22l-blech4-r187</small><button id="bk" data-v="mode map cars set how pick stats dev">◀ Zurück<span id="bkg"></span></button></div></div>
+<div id="pk" data-v="pick"></div><small id="pkh" data-v="pick">Jeder Spieler mit seinem Controller: ↑↓ Feld · ←→ ändern · A oder Start bereit · B zurück · LB/RB Fahrzeug · Y Garage · X Zufall · Tastatur: P1 WASD+Leertaste, P2 Pfeile+Enter</small><small id="hlp" data-v="main map cars">A OK · B Zurück</small><small id="ver" data-v="main" style="display:block;text-align:right;font-size:10px;opacity:.45;cursor:pointer">v2026-12-22l-blech5-r187</small><button id="bk" data-v="mode map cars set how pick stats dev">◀ Zurück<span id="bkg"></span></button></div></div>
 <div class="ctl"><div><button data-k="l">◀</button><button data-k="r">▶</button></div><button data-k="h">📯</button><button data-k="s" style="display:none">💥</button><div><button data-k="b">▼</button><button data-k="g">▲</button></div></div>
 <p id="hint">Nitro am Handy: Gas halten und Finger nach oben wischen · Zum Spielen zu zweit: Handy quer halten oder an den Fernseher anschließen</p>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.min.js","https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.core.js":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.core.min.js"}}</script><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.min.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.core.min.js">
@@ -3447,7 +3447,7 @@ $('dvp').addEventListener('change',e=>{const s=e.target;if(s.tagName!=='SELECT'|
 addEventListener('keydown',e=>{if(e.ctrlKey&&e.shiftKey&&e.code==='KeyD'){e.preventDefault();dvOpen()}});
 setInterval(()=>{if(state!=='paused'||SCR!=='main'||document.hidden||!document.hasFocus()){DEV.gt=0;return}let p=[];try{p=gps()}catch(x){}if(p.some(g=>g&&!g.gone&&[4,5,8].every(b=>g.buttons[b]&&g.buttons[b].pressed))){const t=performance.now();if(!DEV.gt)DEV.gt=t;else if(t-DEV.gt>2000){DEV.gt=0;dvOpen()}}else DEV.gt=0},100);
 {const o=$('ot'),x=()=>{clearTimeout(DEV.lt);DEV.lt=0};o.addEventListener('pointerdown',()=>{x();if(state==='paused'&&SCR==='main')DEV.lt=setTimeout(dvOpen,3000)});['pointerup','pointercancel','pointerleave'].forEach(n=>o.addEventListener(n,x))}
-/* Versteckte Credits: Tippen auf die Versionsnummer schaltet zwischen Version und Musik-Credits um */{const v=$('ver'),t=v.textContent;v.style.whiteSpace='pre-line';v.style.height='1.25em';v.style.overflow='visible';v.addEventListener('click',()=>{const c=v.textContent===t;v.textContent=c?'Ein Spiel von Arox Games · Entwickelt von Aram Simon\n♪ Musik: Jonas Blakewood · Nick Panek · Alex Morgan · via Pixabay\nSchriften: Saira, Saira Stencil One, Russo One (SIL OFL)':t;v.style.textAlign=c?"center":"right";v.style.transform=c?"translateY(-.4em)":""})}
+/* Versteckte Credits: Tippen auf die Versionsnummer schaltet zwischen Version und Musik-Credits um */{const v=$('ver'),t=v.textContent;v.style.whiteSpace='pre-line';v.style.height='1.25em';v.style.overflow='visible';v.addEventListener('click',()=>{const c=v.textContent===t;v.textContent=c?'Ein Spiel von Arox Games · Entwickelt von Aram Simon\n♪ Musik: Jonas Blakewood · Nick Panek · Alex Morgan · via Pixabay\nSchriften: Saira, Russo One (SIL OFL)':t;v.style.textAlign=c?"center":"right";v.style.transform=c?"translateY(-.4em)":""})}
 </script></body></html>
 
 </body></html>
