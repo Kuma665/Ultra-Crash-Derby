@@ -773,7 +773,7 @@ body:not(.gp):not(.p2) .hud .rpb{bottom:145px}
 <label>Schadenszahlen <input type="checkbox" id="tdn"></label>
 <button id="trs">↺ Alles auf Standard zurücksetzen</button>
 </details>
-<div id="pk" data-v="pick"></div><small id="pkh" data-v="pick">Jeder Spieler mit seinem Controller: ↑↓ Feld · ←→ ändern · A oder Start bereit · B zurück · LB/RB Fahrzeug · Y Garage · X Zufall · Tastatur: P1 WASD+Leertaste, P2 Pfeile+Enter</small><small id="hlp" data-v="main map cars">A OK · B Zurück</small><small id="ver" data-v="main" style="display:block;text-align:right;font-size:10px;opacity:.45;cursor:pointer">v2026-12-23v-r187</small><button id="bk" data-v="mode map cars set how pick stats dev">◀ Zurück<span id="bkg"></span></button></div></div>
+<div id="pk" data-v="pick"></div><small id="pkh" data-v="pick">Jeder Spieler mit seinem Controller: ↑↓ Feld · ←→ ändern · A oder Start bereit · B zurück · LB/RB Fahrzeug · Y Garage · X Zufall · Tastatur: P1 WASD+Leertaste, P2 Pfeile+Enter</small><small id="hlp" data-v="main map cars">A OK · B Zurück</small><small id="ver" data-v="main" style="display:block;text-align:right;font-size:10px;opacity:.45;cursor:pointer">v2026-12-23w-r187</small><button id="bk" data-v="mode map cars set how pick stats dev">◀ Zurück<span id="bkg"></span></button></div></div>
 <div class="ctl"><div><button data-k="l">◀</button><button data-k="r">▶</button></div><button data-k="h">📯</button><button data-k="s" style="display:none">💥</button><div><button data-k="b">▼</button><button data-k="g">▲</button></div></div>
 <p id="hint">Nitro am Handy: Gas halten und Finger nach oben wischen · Zum Spielen zu zweit: Handy quer halten oder an den Fernseher anschließen</p>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.min.js","https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.core.js":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.core.min.js"}}</script><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.min.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.core.min.js">
@@ -2294,12 +2294,12 @@ function room(x,wet,len,damp){const out=[];for(let c=0;c<2;c++){const N=x.length
     const o=new Float32Array(N);for(let i=0;i<N;i++)o[i]=x[i]+w[i]*wet;out.push(o)}return out}
 function fin(st,k,peak){/* Bass (<190 Hz) und Rest getrennt saettigen, damit der Bass das Blech nicht wegdrueckt */st=st.map(x=>{const lo=filt(x,'lp',190,.6),hi=new Float32Array(x.length);for(let i=0;i<x.length;i++)hi[i]=x[i]-lo[i];const ks=Math.tanh(k*.8);for(let i=0;i<x.length;i++)lo[i]=.62*Math.tanh(lo[i]*k*.8)/ks+.75*Math.tanh(hi[i]*k)/Math.tanh(k);return lo});k=1.2;let m=0;for(const x of st)for(const v of x)m=Math.max(m,Math.abs(v));for(const x of st){const n=Math.tanh(k),F=SR*.04|0;for(let i=0;i<x.length;i++){let v=Math.tanh(x[i]/m*k)/n*peak;const e=x.length-i;if(e<F)v*=e/F;x[i]=v}}return st}
 function crash(h,s){/* Arcade-Wumms: ueberzogen, zweistufig, dick verzerrt */const r=rng(s*173+h),d=[.45,.75,1.1][h],o=buf(d),p=.93+r()*.14,cr=crumple(d*.5,r,[40,90,150][h],2.2);
-  add(o,punch(d*.9,[420,480,560][h]*p,[80,58,44][h],[.03,.04,.052][h],[4,7,10][h]),.55);
-  if(h)add(o,punch(d*.5,300*p,60,.03,6),h>1?.75:.5,.075);
+  add(o,punch(d*.45,[420,480,560][h]*p,[95,80,68][h],[.026,.03,.036][h],[3,4,5][h]),.42);
+  if(h>1)add(o,punch(d*.25,300*p,85,.03,4),.25,.06);
   add(o,drive(filt(noise(d*.6,r,dec(.0005,[.05,.09,.14][h])),'lp',t=>lerpE(7000,700,t/(d*.45)),1.4),3),.75);
   add(o,lay(metal(cr,r,12,600*p,3600,[.05,.07,.09][h]),[.2,.28,.34][h],3),1);if(h>1)add(o,lay(debris(d,r,5,.2),.08,2),1);
-  /* Raum, der abrupt zugeht (80er-Snare-Trick) */const st=room(o,.5,.7,.6),G=[.24,.36,.52][h];for(const x of st)for(let i=0;i<x.length;i++){const t=i/SR;if(t>G)x[i]*=Math.exp(-(t-G)/.05)}
-  return fin(st,[1.8,2.8,3.8][h],[.5,.75,.95][h])}
+  /* Raum, der abrupt zugeht (80er-Snare-Trick) */const st=room(o,.1,.22,.6),G=[.15,.22,.32][h];for(const x of st)for(let i=0;i<x.length;i++){const t=i/SR;if(t>G)x[i]*=Math.exp(-(t-G)/.045)}
+  return fin(st,[1.6,2.2,2.8][h],[.42,.6,.78][h])}
 function roar(d,r,f0,f1,k){/* Feuer: Rauschen, das unregelmaessig brodelt */const x=buf(d);let w=0,tg=1;for(let i=0;i<x.length;i++){if(i%900===0)tg=.35+r()*.9;w+=(tg-w)*.0025;const t=i/SR;x[i]=(r()*2-1)*w*Math.min(1,t/.008)*Math.exp(-t/k)}return filt(filt(x,'lp',t=>lerpE(f0,f1,t/(d*.6)),.8),'hp',45,.7)}
 function boom(s){/* Arcade-Kracher: drei Schlaege in schneller Folge, dick verzerrt */const r=rng(s*227),d=1.7,o=buf(d),p=.94+r()*.12;
   for(const[t,g,f]of[[0,.8,520],[.085,.75,420],[.19,1.15,640]]){add(o,punch(t?.9:.4,f*p,t>.1?46:75,.045,10),g*.5,t);add(o,drive(filt(noise(.5,r,dec(.0004,t>.1?.17:.06)),'lp',u=>lerpE(8000,650,u/.4),1.6),4),g*.8,t)}
@@ -2316,13 +2316,13 @@ function eng(rpm){const r=rng(7),cyc=Math.max(8,Math.round(rpm/120*.9)),L=Math.r
   /* gleiche Lautheit je Stufe */let e=0;for(const v of z)e+=v*v;e=Math.sqrt(e/L);for(let i=0;i<L;i++)z[i]=Math.tanh(z[i]*.3/e);return[z]}
 return{SR,crash,boom,RPM,eng}}
 /* eigener Weg am alten Kompressor vorbei: arB -> Begrenzer -> arM (Regler/Stumm wie sfx, arV gleicht ab) */
-const ARB={},ARG=[0,.22,.45,.7,1.01],AVM=8;let arB=null,arM=null,arLp=null,arEg=null,arMS=[],arMG=[],arGr=0,arSh=0,arHl=0,arBl=0,arLs={};
+const ARB={},ARG=[0,.22,.45,.7,1.01],AVM=8;let arB=null,arM=null,arLp=null,arEg=null,arMS=[],arMG=[],arGr=0,arGt=0,arSh=0,arHl=0,arBl=0,arLs={};
 function arV(){if(arM)arM.gain.value=sfx.gain.value*mg.gain.value}
 function arPut(k,ch){const b=AC.createBuffer(ch.length,ch[0].length,44100);ch.forEach((x,i)=>b.getChannelData(i).set(x));ARB[k]=b;
   if(ARB.m0&&ARB.m1&&ARB.m2&&ARB.m3&&!arMS.length)for(let i=0;i<4;i++){const s=AC.createBufferSource(),g=AC.createGain();s.buffer=ARB['m'+i];s.loop=true;g.gain.value=0;s.connect(g);g.connect(arLp);s.start();arMS.push(s);arMG.push(g)}}
 function arInit(){
   const l=AC.createDynamicsCompressor();l.threshold.value=-7;l.knee.value=4;l.ratio.value=20;l.attack.value=.002;l.release.value=.12;arM=AC.createGain();l.connect(arM);arM.connect(AC.destination);arB=AC.createGain();arB.gain.value=.62;arB.connect(l);
-  arEg=AC.createGain();arEg.gain.value=0;arEg.connect(arB);arLp=AC.createBiquadFilter();arLp.type='lowpass';arLp.frequency.value=900;arLp.connect(arEg);arV();
+  arEg=AC.createGain();arEg.gain.value=0;arEg.connect(arB);arLp=AC.createBiquadFilter();arLp.type='lowpass';arLp.frequency.value=900;const hp=AC.createBiquadFilter();hp.type='highpass';hp.frequency.value=170;arLp.connect(hp);hp.connect(arEg);arV();
   const J=[];for(let i=0;i<4;i++)J.push(['m'+i,'eng',[900,1700,3000,5000][i]]);for(let s=1;s<5;s++)for(let k=0;k<3;k++)J.push(['c'+k+s,'crash',k,s]);for(let s=1;s<4;s++)J.push(['b'+s,'boom',s]);
   let fb=0;const sl=()=>{if(fb)return;fb=1;const K=arcK(),f=()=>{let j;while((j=J.shift())&&ARB[j[0]]);if(!j)return;arPut(j[0],K[j[1]](j[2],j[3]));setTimeout(f,120)};f()};
   try{const u=URL.createObjectURL(new Blob(['const K=('+arcK+')();onmessage=e=>{for(const j of e.data){const c=K[j[1]](j[2],j[3]);postMessage([j[0],c],c.map(x=>x.buffer))}postMessage(0)}'],{type:'text/javascript'})),w=new Worker(u);w.onmessage=e=>{if(e.data)arPut(...e.data);else{w.terminate();URL.revokeObjectURL(u)}};w.onerror=()=>{w.terminate();sl()};w.postMessage(J)}catch(e){sl()}}
@@ -2330,10 +2330,10 @@ function arInit(){
 function arP(t,k,g,sp){if(!ARB[k])return;arV();const s=AC.createBufferSource(),e=AC.createGain();s.buffer=ARB[k];s.playbackRate.value=sp;e.gain.value=g;s.connect(e);e.connect(arB);s.start(t)}
 function arNr(k,n){let s;do s=1+Math.random()*n|0;while(s===arLs[k]);return arLs[k]=s}
 /* Motor: v 0..1 = Tempo, 4 Gaenge (ARG) mit kleiner Luecke gegen Hin- und Herschalten, Schleifen je Drehzahl ueberblendet */
-function arE(on,sp,gas,n,na,vf,t){const v=cl(sp/AVM,0,1);while(arGr<3&&v>=ARG[arGr+1]){arGr++;if(gas)arSh=t+.09}while(arGr>0&&v<ARG[arGr]-.05)arGr--;
+function arE(on,sp,gas,n,na,vf,t){const v=cl(sp/AVM,0,1);if(t>arGt){/* hoechstens alle 0,6 s schalten */const g0=arGr;while(arGr<3&&v>=ARG[arGr+1])arGr++;while(arGr>0&&v<ARG[arGr]-.1)arGr--;if(arGr!==g0){arGt=t+.6;if(gas&&arGr>g0)arSh=t+.09}}
   const q=cl((v-ARG[arGr])/(ARG[arGr+1]-ARG[arGr]),0,1),rpm=Math.min(5600,(arGr?2300:950)+q*(arGr?2500:3700)+(n?700:0)+na*400),R=[900,1700,3000,5000];let i=0;while(i<2&&rpm>R[i+1])i++;const m=cl(Math.log(rpm/R[i])/Math.log(R[i+1]/R[i]),0,1);
   for(let j=0;j<4;j++){arMS[j].playbackRate.setTargetAtTime(rpm/R[j]*vf,t,.045);arMG[j].gain.setTargetAtTime(j===i?Math.cos(m*1.5708):j===i+1?Math.sin(m*1.5708):0,t,.03)}
-  arLp.frequency.setTargetAtTime(gas?2200+rpm*1.1:700+rpm*.35,t,gas?.05:.12);const dp=performance.now()<engDip;arEg.gain.setTargetAtTime(on?.45*(t<arSh?.25:gas?(n?1.25:1):v<.05?.3:.5)*(dp?.2:1):0,t,.03)}
+  arLp.frequency.setTargetAtTime(gas?2200+rpm*1.1:700+rpm*.35,t,gas?.05:.12);const dp=performance.now()<engDip;arEg.gain.setTargetAtTime(on?.3*(t<arSh?.7:gas?(n?1.25:1):v<.05?.3:.5)*(dp?.2:1):0,t,.03)}
 function tone(t,f0,f1,d,g,ty,o){const os=AC.createOscillator(),e=AC.createGain();os.type=ty||'sine';os.frequency.setValueAtTime(f0,t);os.frequency.exponentialRampToValueAtTime(Math.max(1,f1),t+d);e.gain.setValueAtTime(g,t);e.gain.exponentialRampToValueAtTime(.001,t+d);os.connect(e);e.connect(o||sfx);os.start(t);os.stop(t+d+.02)}
 function nz(t,d,fr,q,g,ty,o){const s=AC.createBufferSource(),f=AC.createBiquadFilter(),e=AC.createGain();s.buffer=nb;s.loop=true;f.type=ty||'bandpass';f.frequency.value=fr;f.Q.value=q;e.gain.setValueAtTime(g,t);e.gain.exponentialRampToValueAtTime(.001,t+d);s.connect(f);f.connect(e);e.connect(o||sfx);s.start(t);s.stop(t+d+.02)}
 /* Motor-Sample (TEST: Freesound „Engine 2“ von JustInvoke, CC-BY 4.0, über Openverse): Schleife ersetzt eo/eo2, Tonhöhe per playbackRate in engine(); MOG gleicht Lautstärke an (Sample RMS -10 dB vs. Oszillatoren ~-1 dB); fehlt/lädt nicht → alte Oszillatoren */
